@@ -1,0 +1,42 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>당근 Biz Cold-Call Intel</title>
+<meta name="theme-color" content="#FF6F0F"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icons/icon-192.svg">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<style>
+:root{--o:#FF6F0F;--od:#C2500A;--ink:#1d2330;--mut:#5b6472;--bg:#f6f4f1;--line:#e2ded8}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--o);color:#1d1100;border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;min-height:40px}
+.btn.sec{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn:disabled{opacity:.5}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+input,select,textarea{border:1px solid #b9b3aa;border-radius:8px;padding:8px;background:#fff;max-width:100%}
+header{background:#fff;border-bottom:3px solid var(--o);padding:10px 14px;position:sticky;top:0;z-index:20}
+h1{font-size:17px;margin:0 0 6px}.steps{display:flex;gap:6px;flex-wrap:wrap}
+.step{flex:1 1 120px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}.step b{font-size:20px;color:var(--od)}
+.warn{background:#fff4e8;border:1px solid #f3c79a;color:#7a3a05;padding:6px 10px;border-radius:8px;margin:8px 0;font-size:13px}
+main{max-width:1180px;margin:0 auto;padding:10px}.dl{position:sticky;top:98px;z-index:15;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}label.f{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:2px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px;margin:2px;background:#fff;cursor:pointer}
+.badge{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-right:3px;background:#eee;color:#333}
+.b-ok{background:#d9f2e1;color:#0b5a26}.b-no{background:#fde0e0;color:#8a1212}.b-warn{background:#ffe9c7;color:#7a3a05}
+.cols{display:grid;gap:10px;grid-template-columns:1fr}@media(min-width:900px){.cols{grid-template-columns:420px 1fr}}
+.item{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fff;cursor:pointer}.item.on{border-color:var(--o);box-shadow:0 0 0 2px #ffd7b8}
+.gauge{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:8px;flex-wrap:wrap}.tabs [role=tab]{background:none;border:0;padding:8px 12px;cursor:pointer;font-weight:700;color:var(--mut)}.tabs [aria-selected=true]{color:var(--od);border-bottom:3px solid var(--o)}
+.bar{height:10px;background:#eee;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--o)}
+#modal{position:fixed;inset:0;background:#0007;display:none;place-items:center;z-index:50;padding:10px}#modal.on{display:grid}.mbox{background:#fff;border-radius:12px;padding:16px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#1d2330;color:#fff;padding:9px 16px;border-radius:8px;z-index:60;display:none}
+.pbar{height:8px;background:#eee;border-radius:4px}.pbar i{display:block;height:100%;background:var(--o);width:0}
+.big label{display:inline-flex;gap:4px;align-items:center;border:1px solid #b9b3aa;border-radius:8px;padding:8px 12px;margin:2px;min-height:44px}
+#report{position:fixed;left:-10000px;top:0;width:190mm;background:#fff;color:#000;font-size:11px}
+#report .pg{page-break-after:always;padding:2mm}#report table{width:100%;border-collapse:collapse}#report td,#report th{border:1px solid #888;padding:3px;vertical-align:top;font-size:9.5px}
+@media print{body>*:not(#report){display:none!important}#report{position:static;width:auto}}
+</style></head><body>
+<header><h1>당근 Biz Cold-Call Intel <span class="badge b-warn" id="sampleTag" hidden>샘플(가상) 데이터</span></h1>
+<div class="steps" id="steps" aria-live="polite"></div></header>
+<main><div id="app"></div></main>
+<div id="modal" role="dialog" aria-modal="true"></div><div id="toast" role="status"></div><div id="report" aria-hidden="true"></div>
+<script src="./app.js"></script></body></html>
